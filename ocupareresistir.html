@@ -25,60 +25,71 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <style>
         :root {
-            --theme-bg: #281D1A;
-            --theme-surface: #1a1311;
-            --theme-border: rgba(189, 177, 165, 0.2);
-            --theme-accent: #FF6127;
-            --theme-accent-alt: #006D28;
-            --theme-text: #BDB1A5;
-            --theme-text-muted: rgba(189, 177, 165, 0.7);
-            --theme-font-title: 'Raleway', sans-serif;
-            --theme-font-body: 'Raleway', sans-serif;
+            /* Rampa de Neutros Acolhedora (Universo: terra, alvenaria, oficina) */
+            --theme-bg: #161413;
+            --theme-surface: #1e1b19;
+            --theme-raised: #282421;
+            --theme-border: rgba(239, 233, 222, 0.08);
+            --theme-border-hover: rgba(239, 233, 222, 0.16);
+            --theme-border-active: rgba(232, 90, 38, 0.45);
+            
+            /* Acentos sóbrios e semânticos */
+            --theme-accent: #E85A26;
+            --theme-accent-alt: #388E3C;
+            --theme-danger: #D32F2F;
+            
+            /* Três papéis tipográficos claros */
+            --theme-text-primary: #EFE9DE;
+            --theme-text-secondary: #AAA398;
+            --theme-text-muted: #8A847A;
+            --theme-font: 'Raleway', sans-serif;
 
             /* Aliases legados */
             --orange: var(--theme-accent);
             --green: var(--theme-accent-alt);
             --brown: var(--theme-bg);
-            --beige: var(--theme-text);
-            --red: #EE3137;
+            --beige: var(--theme-text-primary);
+            --red: var(--theme-danger);
         }
 
         /* TRAVA DE SCROLL HORIZONTAL */
         html {
             max-width: 100vw;
-            overflow-x: clip; 
+            overflow-x: clip;
+            background-color: var(--theme-bg);
+            color: var(--theme-text-primary);
         }
 
         body {
-            font-family: 'Raleway', sans-serif;
-            background-color: var(--brown);
-            background-image: linear-gradient(rgba(40, 29, 26, 0.85), rgba(40, 29, 26, 0.95)), url('https://github.com/poligonalhub/poligonalhub/blob/main/assets/images/aratu/BG1.png?raw=true');
+            font-family: var(--theme-font);
+            background-color: var(--theme-bg);
+            background-image: linear-gradient(rgba(22, 20, 19, 0.94), rgba(22, 20, 19, 0.97)), url('https://github.com/poligonalhub/poligonalhub/blob/main/assets/images/aratu/BG1.png?raw=true');
             background-size: cover;
             background-attachment: fixed;
             background-position: center;
-            color: var(--beige);
+            color: var(--theme-text-primary);
             margin: 0;
             width: 100%;
             position: relative;
             overflow-x: clip;
-            overscroll-behavior-x: none; 
+            overscroll-behavior-x: none;
         }
 
-        /* --- PADRÕES DE SEÇÃO & TRANSIÇÕES FLUIDAS --- */
+        /* --- PADRÕES DE SEÇÃO & TRANSIÇÕES SUAVES --- */
         .section-container {
-            padding: 5rem 1.5rem;
+            padding: 4rem 1.5rem;
             max-width: 1024px;
             margin: 0 auto;
             display: flex;
             flex-direction: column;
             align-items: center;
             opacity: 0;
-            transform: translateY(40px);
-            transition: opacity 1s cubic-bezier(0.2, 0.8, 0.2, 1), transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+            transform: translateY(16px);
+            transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1), transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .section-container.is-visible {
@@ -87,49 +98,80 @@
         }
 
         .section-title {
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-            font-size: 2rem;
+            font-weight: 600;
+            font-size: 1.875rem;
+            letter-spacing: -0.01em;
             text-align: center;
-            margin-bottom: 3rem;
+            margin-bottom: 2.5rem;
             position: relative;
-            color: var(--beige);
+            color: var(--theme-text-primary);
         }
 
         .section-title::after {
             content: '';
             display: block;
-            width: 60px;
-            height: 4px;
-            background-color: var(--orange);
-            margin: 1rem auto 0;
+            width: 32px;
+            height: 2px;
+            background-color: var(--theme-accent);
+            margin: 0.75rem auto 0;
         }
 
-        /* --- HERO ANIMATION CSS --- */
-        .hero-track {
-            height: 180vh;
-            position: relative;
+        /* Faixas divisórias de seções sem inclinações artificiais */
+        .section-band {
             width: 100%;
+            background-color: rgba(30, 27, 25, 0.72);
+            border-top: 1px solid var(--theme-border);
+            border-bottom: 1px solid var(--theme-border);
+            margin: 3rem 0;
+            padding: 1rem 0;
+            backdrop-filter: blur(8px);
         }
 
-        .hero-sticky {
-            position: sticky;
-            top: 0;
-            height: 100vh;
-            width: 100%;
+        /* --- HERO SECTION REFINADA --- */
+        .hero-section {
+            padding: 5rem 1.5rem 3.5rem;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            z-index: 10;
+            text-align: center;
+            border-bottom: 1px solid var(--theme-border);
+            background: radial-gradient(circle at 50% 20%, rgba(232, 90, 38, 0.05), transparent 70%);
         }
 
-        .hero-anim-logo { will-change: max-width, width; }
-        .hero-anim-content { 
-            will-change: max-height, margin-top, opacity, transform; 
-            overflow: hidden; 
+        .hero-logo {
+            max-width: 680px;
+            width: 90%;
+            height: auto;
+            object-fit: contain;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-tag-badge {
+            display: inline-flex;
+            flex-direction: column;
+            gap: 0.375rem;
+            padding: 0.75rem 1.25rem;
+            background-color: var(--theme-surface);
+            border: 1px solid var(--theme-border);
+            border-radius: 8px;
+            margin-top: 2rem;
+            font-size: 0.8125rem;
+            color: var(--theme-text-secondary);
+        }
+
+        .hero-tag-item {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .hero-tag-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: var(--theme-accent-alt);
+            flex-shrink: 0;
         }
 
         /* --- WIDGET BARALHO --- */
@@ -141,11 +183,11 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            perspective: 2000px;
+            perspective: 1600px;
             cursor: grab;
             user-select: none;
             margin: 0 auto;
-            touch-action: pan-y; 
+            touch-action: pan-y;
         }
 
         .deck-wrapper:active { cursor: grabbing; }
@@ -154,7 +196,7 @@
             position: absolute;
             width: 320px;
             height: 460px;
-            transition: all 0.65s cubic-bezier(0.25, 1, 0.5, 1);
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1);
             backface-visibility: hidden;
             -webkit-backface-visibility: hidden;
             top: 50%;
@@ -164,99 +206,75 @@
             z-index: 10;
             transform: translateZ(0);
             isolation: isolate;
-            will-change: transform;
+            will-change: transform, opacity;
             outline: 1px solid transparent;
-            -webkit-mask-image: -webkit-radial-gradient(white, black);
-            mask-image: radial-gradient(white, black);
         }
 
         .card-visuals {
             position: absolute;
             inset: 0;
-            background-color: #1a1311;
-            border: 2px solid var(--beige);
-            border-radius: 24px;
-            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.8);
-            overflow: hidden; 
-            transition: border-color 0.5s ease, box-shadow 0.5s ease;
+            background-color: var(--theme-surface);
+            border: 1px solid var(--theme-border);
+            border-radius: 16px;
+            box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.65);
+            overflow: hidden;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
             backface-visibility: hidden;
             -webkit-backface-visibility: hidden;
             transform: translateZ(0);
             isolation: isolate;
-            outline: 1px solid transparent;
-            -webkit-mask-image: -webkit-radial-gradient(white, black);
-            mask-image: radial-gradient(white, black);
         }
 
-        .card[data-pos="0"] .card-visuals { 
-            border-color: var(--orange); 
-            box-shadow: 0 30px 60px -10px rgba(0, 0, 0, 0.9), 0 0 25px rgba(255, 97, 39, 0.15);
+        .card[data-pos="0"] .card-visuals {
+            border-color: var(--theme-border-active);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(232, 90, 38, 0.2);
         }
 
-        /* --- ETIQUETAS LATERAIS ELEGANTES E MINIMALISTAS --- */
+        /* Indicador lateral sutil */
         .card-label {
             position: absolute;
             top: 50%;
             writing-mode: vertical-rl;
             text-orientation: mixed;
-            font-weight: 700;
-            text-transform: uppercase;
-            font-size: 0.62rem;
-            letter-spacing: 0.18em;
-            color: #F0E6CD;
+            font-weight: 500;
+            font-size: 0.6875rem;
+            letter-spacing: 0.08em;
+            color: var(--theme-text-muted);
             opacity: 0;
-            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            transition: opacity 0.2s ease, color 0.2s ease;
             pointer-events: none;
-            height: auto;
-            max-height: 44%;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 60;
-            background: rgba(14, 10, 8, 0.68);
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 9999px;
-            padding: 8px 3.5px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+            z-index: 50;
             line-height: 1;
         }
 
-        .label-left { left: 8px; transform: translateY(-50%) rotate(180deg); }
-        .label-right { right: 8px; transform: translateY(-50%); }
+        .label-left { left: 10px; transform: translateY(-50%) rotate(180deg); }
+        .label-right { right: 10px; transform: translateY(-50%); }
 
-        .card[data-side="right"]:not(.active) .label-right { opacity: 0.75; }
-        .card[data-side="left"]:not(.active) .label-left { opacity: 0.75; }
-        
+        .card[data-side="right"]:not(.active) .label-right { opacity: 0.6; }
+        .card[data-side="left"]:not(.active) .label-left { opacity: 0.6; }
+
         .card:hover:not(.active)[data-side="right"] .label-right,
-        .card:hover:not(.active)[data-side="left"] .label-left { 
-            opacity: 1; 
-            color: var(--orange); 
-            border-color: rgba(255, 97, 39, 0.45);
-            background: rgba(26, 16, 13, 0.88);
-            box-shadow: 0 0 12px rgba(255, 97, 39, 0.25), 0 2px 12px rgba(0, 0, 0, 0.5);
-            transform: translateY(-50%) scale(1.02);
-        }
         .card:hover:not(.active)[data-side="left"] .label-left {
-            transform: translateY(-50%) rotate(180deg) scale(1.02);
+            opacity: 0.95;
+            color: var(--theme-text-primary);
         }
 
-        .card.active .card-label { opacity: 0 !important; pointer-events: none; }
+        .card.active .card-label { opacity: 0 !important; }
 
-        /* Contraste e Atenuação das Cartas Laterais */
+        /* Contraste e atenuação das cartas laterais */
         .card:not(.active) .card-content {
             filter: brightness(0.65) contrast(0.95);
-            transition: filter 0.4s ease;
+            transition: filter 0.3s ease;
         }
+
         .card:hover:not(.active) .card-content {
-            filter: brightness(0.85) contrast(1);
+            filter: brightness(0.85);
         }
 
         .card-content {
             opacity: 0;
-            transform: scale(0.95);
-            transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+            transform: scale(0.98);
+            transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1), transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
             pointer-events: none;
         }
 
@@ -264,15 +282,13 @@
             opacity: 1;
             transform: scale(1);
             pointer-events: auto;
-            transition-delay: 0.05s; 
         }
 
-        /* --- CONTROLE DE VISIBILIDADE DO CONTEÚDO POR TIPO --- */
         .card[data-type="character"] .card-content,
         .card[data-type="mystery"] .card-content,
         .card[data-type="enemy"] .card-content,
         .card[data-type="module"] .card-content {
-            opacity: 1; 
+            opacity: 1;
             transform: scale(1);
             pointer-events: auto;
         }
@@ -281,46 +297,48 @@
             filter: invert(86%) sepia(5%) saturate(417%) hue-rotate(334deg) brightness(85%) contrast(85%);
         }
 
-        /* Transformações 3D */
-        .card[data-pos="0"] { z-index: 40; transform: translate3d(0, 0, 160px); }
-        .card[data-pos="1"] { z-index: 30; transform: translate3d(110px, 0, 60px) rotateY(-20deg); cursor: pointer; }
-        .card[data-pos="2"] { z-index: 20; transform: translate3d(180px, 0, -40px) rotateY(-35deg); opacity: 0.5; cursor: pointer; }
-        .card[data-pos="-1"] { z-index: 30; transform: translate3d(-110px, 0, 60px) rotateY(20deg); cursor: pointer; }
-        .card[data-pos="-2"] { z-index: 20; transform: translate3d(-180px, 0, -40px) rotateY(35deg); opacity: 0.5; cursor: pointer; }
+        /* Posições 3D equilibradas */
+        .card[data-pos="0"] { z-index: 40; transform: translate3d(0, 0, 140px); }
+        .card[data-pos="1"] { z-index: 30; transform: translate3d(105px, 0, 50px) rotateY(-18deg); cursor: pointer; }
+        .card[data-pos="2"] { z-index: 20; transform: translate3d(170px, 0, -40px) rotateY(-30deg); opacity: 0.45; cursor: pointer; }
+        .card[data-pos="-1"] { z-index: 30; transform: translate3d(-105px, 0, 50px) rotateY(18deg); cursor: pointer; }
+        .card[data-pos="-2"] { z-index: 20; transform: translate3d(-170px, 0, -40px) rotateY(30deg); opacity: 0.45; cursor: pointer; }
 
         .card:hover:not(.active) {
-            opacity: 0.9;
-            filter: brightness(1.15);
+            opacity: 0.85;
         }
 
         .deck-dots {
             display: flex;
-            gap: 10px;
-            margin-top: 2rem;
+            gap: 8px;
+            margin-top: 1.5rem;
             justify-content: center;
+            align-items: center;
         }
 
         .dot {
-            width: 30px;
-            height: 6px;
-            background-color: var(--beige);
-            opacity: 0.2;
-            border-radius: 10px;
+            width: 8px;
+            height: 8px;
+            background-color: var(--theme-text-muted);
+            opacity: 0.35;
+            border-radius: 9999px;
             cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: width 0.25s ease, opacity 0.25s ease, background-color 0.25s ease;
         }
 
-        .dot.active { opacity: 1; background-color: var(--orange); width: 50px; }
+        .dot.active {
+            opacity: 1;
+            background-color: var(--theme-accent);
+            width: 24px;
+        }
 
-        /* ============================================================== */
-        /* COMPONENTE UNIVERSAL DE REVELAÇÃO (CARD REVEAL TEMPLATE)      */
-        /* ============================================================== */
+        /* --- REVELAÇÃO DE DETALHES (CARD REVEAL) --- */
         .reveal-showcase, .reveal-details {
             position: absolute;
             inset: 0;
             width: 100%;
             height: 100%;
-            transition: all 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .reveal-showcase {
@@ -329,20 +347,21 @@
             pointer-events: auto;
             z-index: 10;
         }
+
         .reveal-details {
             opacity: 0;
-            transform: translateY(15px);
+            transform: translateY(10px);
             pointer-events: none;
             z-index: 20;
         }
 
-        /* Ativação por hover no desktop ou toggle por clique no mobile */
         .card.active:hover .reveal-showcase,
         .card.revealed .reveal-showcase {
             opacity: 0;
-            transform: scale(0.9) translateY(-12px);
+            transform: scale(0.96) translateY(-8px);
             pointer-events: none;
         }
+
         .card.active:hover .reveal-details,
         .card.revealed .reveal-details {
             opacity: 1;
@@ -350,16 +369,15 @@
             pointer-events: auto;
         }
 
-        /* Stagger nos elementos de detalhes */
-        .reveal-stagger-1 { transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.05s; }
-        .reveal-stagger-2 { transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.12s; }
-        .reveal-stagger-3 { transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.18s; }
+        .reveal-stagger-1 { transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1) 0.04s, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1) 0.04s; }
+        .reveal-stagger-2 { transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1) 0.08s, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1) 0.08s; }
+        .reveal-stagger-3 { transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1) 0.12s, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1) 0.12s; }
 
         .card:not(.revealed):not(:hover) .reveal-stagger-1,
         .card:not(.revealed):not(:hover) .reveal-stagger-2,
         .card:not(.revealed):not(:hover) .reveal-stagger-3 {
             opacity: 0;
-            transform: translateY(10px);
+            transform: translateY(8px);
         }
 
         .card.active:hover .reveal-stagger-1,
@@ -372,171 +390,171 @@
             transform: translateY(0);
         }
 
-        /* --- ESTILOS EXCLUSIVOS: NARRATIVA E PERSONAGENS --- */
+        /* --- NARRATIVA E PERSONAGENS --- */
         .char-bust, .char-full, .char-speech, .char-info, .char-nameplate {
-            transition: all 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        .char-full, .char-speech, .char-info { 
-            opacity: 0; pointer-events: none; transform: translateY(15px); 
+        .char-full, .char-speech, .char-info {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(12px);
         }
 
         .card:not(.revealed) .char-bust { opacity: 1; transform: scale(1); }
         .card:not(.revealed) .char-nameplate { opacity: 1; transform: translateY(0); }
 
         .card.active:hover .char-bust,
-        .card.revealed .char-bust { 
-            opacity: 0; transform: scale(0.9); pointer-events: none; 
+        .card.revealed .char-bust {
+            opacity: 0;
+            transform: scale(0.95);
+            pointer-events: none;
         }
+
         .card.active:hover .char-nameplate,
-        .card.revealed .char-nameplate { 
-            opacity: 0; transform: translateY(10px); pointer-events: none; 
+        .card.revealed .char-nameplate {
+            opacity: 0;
+            transform: translateY(8px);
+            pointer-events: none;
         }
+
         .card.active:hover .char-full,
-        .card.revealed .char-full { 
-            opacity: 1; transform: translateY(0); 
+        .card.revealed .char-full {
+            opacity: 1;
+            transform: translateY(0);
         }
+
         .card.active:hover .char-info,
-        .card.revealed .char-info { 
-            opacity: 1; transform: translateY(0); transition-delay: 0.08s; 
+        .card.revealed .char-info {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.05s;
         }
+
         .card.active:hover .char-speech,
-        .card.revealed .char-speech { 
-            opacity: 1; transform: translateY(0); transition-delay: 0.16s; 
+        .card.revealed .char-speech {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.1s;
         }
 
         .card.active { cursor: pointer; }
 
-        /* --- CHART CONTAINER --- */
+        /* --- CONTAINER DO GRÁFICO RADAR --- */
         .chart-container {
             position: relative;
-            min-height: 480px;
+            min-height: 460px;
             width: 100%;
             max-width: 800px;
-            margin: 2rem auto;
-            background-color: rgba(26, 19, 17, 0.8);
-            border-radius: 24px;
+            margin: 1.5rem auto;
+            background-color: var(--theme-surface);
+            border-radius: 16px;
             padding: 1.5rem;
-            border: 1px solid var(--beige);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.9);
+            border: 1px solid var(--theme-border);
+            box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.65);
         }
     </style>
 </head>
 <body>
 
     <!-- --- HERO SECTION --- -->
-    <div id="heroTrack" class="hero-track">
-        <header class="hero-sticky">
-            <div id="heroBlock" class="flex flex-col items-center justify-center w-full max-w-5xl mx-auto px-4">
-                <img src="https://github.com/poligonalhub/poligonalhub/blob/main/assets/images/aratu/Aratuletreirocolorido.png?raw=true" 
-                     id="heroLogo" 
-                     class="w-full object-contain drop-shadow-2xl hero-anim-logo" 
-                     style="max-width: 1000px; width: 95%;">
+    <header class="hero-section">
+        <div class="flex flex-col items-center justify-center w-full max-w-4xl mx-auto px-4">
+            <img src="https://github.com/poligonalhub/poligonalhub/blob/main/assets/images/aratu/Aratuletreirocolorido.png?raw=true" 
+                 alt="Ocupar e Resistir" 
+                 class="hero-logo">
 
-                <div id="heroText" class="text-center w-full hero-anim-content" style="max-height: 0px; margin-top: 0px; opacity: 0;">
-                    <h3 class="text-xl md:text-2xl font-bold leading-relaxed max-w-3xl mx-auto" style="color: var(--beige);">
-                        Um jogo de colheita, gerenciamento e defesa de torres sobre a luta pela reforma agrária e urbana no Nordeste Brasileiro.
-                    </h3>
+            <div class="text-center w-full max-w-2xl mx-auto">
+                <h1 class="text-lg md:text-xl font-normal leading-relaxed text-[var(--theme-text-secondary)]">
+                    Colheita, gerenciamento e defesa de torres sobre a luta pela reforma agrária e urbana no Nordeste brasileiro
+                </h1>
+            </div>
+
+            <div class="hero-tag-badge">
+                <div class="hero-tag-item">
+                    <span class="hero-tag-dot"></span>
+                    <span>Selecionado na Trilha Crie Games 2025 | SEBRAE &amp; Playbor</span>
                 </div>
-
-                <div id="heroTags" class="hero-anim-content w-full max-w-2xl mx-auto" style="max-height: 0px; margin-top: 0px; opacity: 0;">
-                    <div class="rounded-xl border border-green-700/60 bg-green-950/60 backdrop-blur-md shadow-xl divide-y divide-green-800/40 overflow-hidden text-center text-xs md:text-sm font-bold tracking-wide text-green-300">
-                        <div class="py-2.5 px-4 transition-colors hover:bg-green-900/30">
-                            🌿 Selecionado na Trilha Crie Games 2025 | SEBRAE & Playbor 🌿
-                        </div>
-                        <div class="py-2.5 px-4 transition-colors hover:bg-green-900/30">
-                            🌿 Selecionado no Grupo de Desenvolvimento 2026 | Centro Cultural Marieta 🌿
-                        </div>
-                    </div>
+                <div class="hero-tag-item">
+                    <span class="hero-tag-dot"></span>
+                    <span>Selecionado no Grupo de Desenvolvimento 2026 | Centro Cultural Marieta</span>
                 </div>
             </div>
-        </header>
-    </div>
+        </div>
+    </header>
 
     <!-- SEÇÃO: DIFERENCIAIS -->
-    <section class="section-container scroll-fade pt-8">
+    <section class="section-container scroll-fade">
         <h2 class="section-title">Diferenciais</h2>
         <div id="deck-diferenciais" class="deck-wrapper"></div>
         <div id="dots-diferenciais" class="deck-dots"></div>
     </section>
 
-    <!-- SEÇÃO: GAME LOOP -->
-    <div class="w-full relative py-12 my-12">
-        <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-[#1a1311] to-black/90 transform -skew-y-2 z-0 border-y border-[var(--orange)]/30 shadow-2xl backdrop-blur-md"></div>
-        <div class="relative z-10">
-            <section class="section-container scroll-fade !py-0">
-                <h2 class="section-title">Game Loop</h2>
-                <div id="deck-gameloop" class="deck-wrapper"></div>
-                <div id="dots-gameloop" class="deck-dots"></div>
-            </section>
-        </div>
+    <!-- SEÇÃO: CICLO DE JOGO -->
+    <div class="section-band">
+        <section class="section-container scroll-fade !py-4">
+            <h2 class="section-title">Ciclo de jogo</h2>
+            <div id="deck-gameloop" class="deck-wrapper"></div>
+            <div id="dots-gameloop" class="deck-dots"></div>
+        </section>
     </div>
 
     <!-- SEÇÃO: MODOS DE JOGO -->
     <section class="section-container scroll-fade">
-        <h2 class="section-title">Modos de Jogo</h2>
+        <h2 class="section-title">Modos de jogo</h2>
         <div id="deck-modos" class="deck-wrapper"></div>
         <div id="dots-modos" class="deck-dots"></div>
     </section>
 
     <!-- SEÇÃO: NARRATIVA E PERSONAGENS -->
-    <div class="w-full relative py-16 my-12">
-        <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-[#1a1311] to-black/90 transform -skew-y-2 z-0 border-y border-[var(--orange)]/30 shadow-2xl backdrop-blur-md"></div>
-        <div class="relative z-10">
-            <section class="section-container scroll-fade !py-0">
-                <h2 class="section-title">Narrativa</h2>
-                <p class="text-center max-w-4xl mx-auto leading-relaxed mb-8 opacity-90 text-lg">
-                    Dentre os inúmeros imóveis abandonados na área urbana de João Pessoa, movimentos populares escolheram as ruínas de uma fábrica como ponto de transformação, cultura e educação. O sucesso e progresso da Ocupação Aratu se tornou em um perigo pra si, chamando a atenção de diversas ameaças que querem esmagar o poder emancipatório que irradia do povo. Lobby corporativo, forças de opressão e até perigos internos devem serem levados em consideração pela coletividade. Plante, colha, organize, converse, resolva, descubra, construa, defenda, combata e ESMAGUE a quimera imperialista!
-                </p>
-                <div id="deck-narrativa" class="deck-wrapper mt-16" style="height: 520px;"></div>
-                <div id="dots-narrativa" class="deck-dots"></div>
-            </section>
-        </div>
+    <div class="section-band">
+        <section class="section-container scroll-fade !py-4">
+            <h2 class="section-title">Narrativa e território</h2>
+            <p class="text-center max-w-3xl mx-auto leading-relaxed mb-6 text-[var(--theme-text-secondary)] text-base">
+                Dentre os imóveis abandonados na área central de João Pessoa, movimentos populares ocuparam as ruínas da antiga fábrica para criar um polo de cultura, educação e agroecologia. O fortalecimento da Ocupação Aratu atrai pressões de setores especulativos e forças autoritárias. Cultive a terra, organize os trabalhadores, fortaleça os laços comunitários e proteja o território da investida predatória.
+            </p>
+            <div id="deck-narrativa" class="deck-wrapper mt-4"></div>
+            <div id="dots-narrativa" class="deck-dots"></div>
+        </section>
     </div>
 
-    <!-- SEÇÃO: MÓDULOS -->
+    <!-- SEÇÃO: MÓDULOS DA OCUPAÇÃO -->
     <section class="section-container scroll-fade">
-        <h2 class="section-title">Módulos da Ocupação</h2>
+        <h2 class="section-title">Módulos da ocupação</h2>
         <div id="deck-modulos" class="deck-wrapper"></div>
         <div id="dots-modulos" class="deck-dots"></div>
     </section>
 
-    <!-- SEÇÃO: INIMIGOS DO POVO -->
-    <div class="w-full relative py-12 my-12">
-        <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-[#1a1311] to-black/90 transform -skew-y-2 z-0 border-y border-[var(--red)]/30 shadow-2xl backdrop-blur-md"></div>
-        <div class="relative z-10">
-            <section class="section-container scroll-fade !py-0">
-                <h2 class="section-title text-[var(--red)]">Inimigos da Ocupação</h2>
-                <p class="text-center max-w-3xl mx-auto leading-relaxed mb-10 opacity-90">
-                    Criaturas bizarras forjadas em poços de urânio enriquecido da sociedade, os Gadistas são monstros antropomorfos com muito orçamento e vários artifícios, porém um único objetivo: destruir a Cozinha Solidária que é o coração da Ocupação.
-                </p>
-                <div id="deck-inimigos" class="deck-wrapper" style="height: 560px;"></div>
-                <div id="dots-inimigos" class="deck-dots"></div>
-            </section>
-        </div>
+    <!-- SEÇÃO: INIMIGOS DA OCUPAÇÃO -->
+    <div class="section-band">
+        <section class="section-container scroll-fade !py-4">
+            <h2 class="section-title">Inimigos da ocupação</h2>
+            <p class="text-center max-w-2xl mx-auto leading-relaxed mb-6 text-[var(--theme-text-secondary)] text-sm">
+                Representações alegóricas dos interesses contrários à reforma urbana e agrária, organizados para tentar desarticular a cozinha comunitária e o assentamento.
+            </p>
+            <div id="deck-inimigos" class="deck-wrapper"></div>
+            <div id="dots-inimigos" class="deck-dots"></div>
+        </section>
     </div>
 
     <!-- SEÇÃO: OPORTUNIDADES -->
     <section class="section-container scroll-fade">
-        <h2 class="section-title">Oportunidades</h2>
+        <h2 class="section-title">Oportunidades de mercado</h2>
         <div id="deck-oportunidades" class="deck-wrapper"></div>
         <div id="dots-oportunidades" class="deck-dots"></div>
     </section>
 
-    <!-- SEÇÃO: POSICIONAMENTO (GRÁFICO) -->
-    <div class="w-full relative py-16 mt-12 mb-0">
-        <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-[#1a1311] to-black/90 transform -skew-y-2 z-0 border-t border-[var(--orange)]/30 shadow-2xl backdrop-blur-md"></div>
-        <div class="relative z-10">
-            <section class="section-container scroll-fade !py-0">
-                <h2 class="section-title">Posicionamento</h2>
-                <p class="text-center max-w-3xl mx-auto leading-relaxed mb-8 opacity-90">
-                    Ocupar e Resistir se posiciona na interseção de gêneros de sucesso, combinando a estratégia de Defesa de Torres como Orcs Must Die e uma versão simplificada da Simulação de Colheita de Stardew Valley, mas se destaca por sua forte Narrativa Político-Social e uma Estética Original única.
-                </p>
-                <div class="chart-container">
-                    <canvas id="correlatosChart"></canvas>
-                </div>
-            </section>
-        </div>
+    <!-- SEÇÃO: POSICIONAMENTO ESTRATÉGICO -->
+    <div class="section-band mb-0">
+        <section class="section-container scroll-fade !py-4">
+            <h2 class="section-title">Posicionamento estratégico</h2>
+            <p class="text-center max-w-2xl mx-auto leading-relaxed mb-6 text-[var(--theme-text-secondary)] text-sm">
+                Ocupar e Resistir articula a defesa tática de perímetro e a simulação de manejo comunitário, diferenciando-se pela ancoragem social concreta e direção de arte regional singular.
+            </p>
+            <div class="chart-container">
+                <canvas id="correlatosChart"></canvas>
+            </div>
+        </section>
     </div>
 
     <!-- Rodapé Global Padronizado da Poligonal -->
@@ -546,43 +564,7 @@
 
     <!-- SCRIPTS -->
     <script>
-        // --- LÓGICA DE SCROLL PARALLAX DA HERO ---
-        const handleHeroScroll = () => {
-            const track = document.getElementById('heroTrack');
-            if (!track) return;
-
-            const rect = track.getBoundingClientRect();
-            const maxScroll = rect.height - window.innerHeight;
-            
-            let progress = -rect.top / maxScroll;
-            progress = Math.max(0, Math.min(progress, 1)); 
-
-            const logo = document.getElementById('heroLogo');
-            const text = document.getElementById('heroText');
-            const tags = document.getElementById('heroTags');
-
-            const logoProgress = Math.min(progress / 0.5, 1);
-            logo.style.maxWidth = `${1000 - (550 * logoProgress)}px`;
-            logo.style.width = `${95 - (30 * logoProgress)}%`;
-
-            const textProgress = Math.max(0, Math.min((progress - 0.3) / 0.4, 1));
-            text.style.maxHeight = `${textProgress * 180}px`; 
-            text.style.marginTop = `${textProgress * 1.5}rem`;
-            text.style.opacity = textProgress;
-            text.style.transform = `translateY(${(1 - textProgress) * 20}px)`;
-
-            const tagsProgress = Math.max(0, Math.min((progress - 0.6) / 0.4, 1));
-            tags.style.maxHeight = `${tagsProgress * 150}px`;
-            tags.style.marginTop = `${tagsProgress * 1.5}rem`;
-            tags.style.opacity = tagsProgress;
-            tags.style.transform = `translateY(${(1 - tagsProgress) * 20}px)`;
-        };
-
-        window.addEventListener('scroll', handleHeroScroll);
-        window.addEventListener('resize', handleHeroScroll);
-        handleHeroScroll();
-
-        // --- LÓGICA DE FADE-IN SUAVE NAS SEÇÕES AO ROLAR ---
+        // --- TRANSIÇÃO DE ENTRADA SUAVE NAS SEÇÕES ---
         const initScrollAnimations = () => {
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
@@ -591,12 +573,12 @@
                         observer.unobserve(entry.target);
                     }
                 });
-            }, { threshold: 0.15 });
+            }, { threshold: 0.12 });
 
             document.querySelectorAll('.scroll-fade').forEach(sec => observer.observe(sec));
         };
 
-        // --- CLASSE UNIVERSAL DO BARALHO OTIMIZADA ---
+        // --- CLASSE DO BARALHO TÁTICO ---
         class OcuparDeck {
             constructor(containerId, dotsId, data) {
                 this.container = document.getElementById(containerId);
@@ -606,9 +588,7 @@
                 
                 this.startX = 0;
                 this.isDragging = false;
-                
-                // Exige menos arrasto para ativar a passagem da carta no celular
-                this.threshold = window.innerWidth < 768 ? 20 : 50; 
+                this.threshold = window.innerWidth < 768 ? 24 : 48; 
                 this.currentDist = 0;
 
                 this.init();
@@ -627,74 +607,72 @@
                     if (item.type === 'character') {
                         usePadding = false;
                         speechBubble = `
-                            <div class="char-speech absolute bg-[var(--beige)] text-[var(--brown)] p-4 rounded-xl text-[0.8rem] font-bold leading-tight z-50 shadow-2xl border-2 border-orange-900/20" 
-                                 style="bottom: calc(100% + 15px); left: -1rem; right: -1rem;">
+                            <div class="char-speech absolute bg-[var(--theme-surface)] text-[var(--theme-text-primary)] p-3.5 rounded-lg text-xs leading-relaxed z-50 shadow-xl border border-[var(--theme-border)]" 
+                                 style="bottom: calc(100% + 12px); left: -0.75rem; right: -0.75rem;">
                                 "${item.speech}"
-                                <div class="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-4 h-4 bg-[var(--beige)] rotate-45 border-r-2 border-b-2 border-orange-900/20"></div>
+                                <div class="absolute -bottom-1.5 left-1/2 transform -translate-x-1/2 w-3 h-3 bg-[var(--theme-surface)] rotate-45 border-r border-b border-[var(--theme-border)]"></div>
                             </div>
                         `;
                         innerContent = `
-                            <img src="${item.bust}" class="char-bust absolute bottom-0 left-[5%] w-[90%] h-[85%] object-contain z-10 drop-shadow-2xl">
-                            <div class="char-nameplate absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black via-black/80 to-transparent text-center z-30 pt-16 rounded-b-[24px]">
-                                <h4 class="text-3xl font-black uppercase text-[var(--orange)] leading-none tracking-tighter drop-shadow-md">${item.title}</h4>
+                            <img src="${item.bust}" alt="${item.title}" class="char-bust absolute bottom-0 left-[5%] w-[90%] h-[85%] object-contain z-10 drop-shadow-lg">
+                            <div class="char-nameplate absolute bottom-0 left-0 w-full p-5 bg-gradient-to-t from-[#161413] via-[#161413]/80 to-transparent text-center z-30 pt-12 rounded-b-[16px]">
+                                <h4 class="text-2xl font-semibold text-[var(--theme-accent)] leading-none">${item.title}</h4>
                             </div>
 
-                            <img src="${item.full}" class="char-full absolute bottom-0 left-[5%] w-[90%] h-[95%] object-contain z-0 drop-shadow-md">
-                            <div class="char-info absolute bottom-0 left-0 w-full p-5 bg-gradient-to-t from-black via-[var(--brown)] to-transparent text-center z-20 pt-16 rounded-b-[24px]">
-                                <h4 class="text-2xl font-black uppercase text-[var(--orange)] mb-1 leading-none tracking-tighter">${item.title}</h4>
-                                <p class="text-[0.65rem] text-orange-300 uppercase tracking-widest font-bold mb-2">${item.role}</p>
-                                <p class="text-[0.65rem] opacity-90 leading-snug">${item.origin}</p>
+                            <img src="${item.full}" alt="${item.title}" class="char-full absolute bottom-0 left-[5%] w-[90%] h-[95%] object-contain z-0">
+                            <div class="char-info absolute bottom-0 left-0 w-full p-5 bg-gradient-to-t from-[#161413] via-[#1e1b19] to-transparent text-center z-20 pt-12 rounded-b-[16px]">
+                                <h4 class="text-xl font-semibold text-[var(--theme-accent)] mb-1 leading-none">${item.title}</h4>
+                                <p class="text-xs text-[var(--theme-text-muted)] font-medium mb-2">${item.role}</p>
+                                <p class="text-xs text-[var(--theme-text-secondary)] leading-relaxed">${item.origin}</p>
                             </div>
                         `;
                     } 
                     else if (item.type === 'mystery') {
                         usePadding = false;
                         innerContent = `
-                            <div class="char-bust absolute inset-0 flex flex-col items-center justify-center z-10 bg-[#1a1311]">
-                                <div class="w-24 h-24 rounded-full border-2 border-[var(--beige)] border-opacity-20 flex items-center justify-center mb-16 bg-black/40 shadow-inner">
-                                    <span class="text-5xl font-black text-[var(--beige)] opacity-30">?</span>
+                            <div class="char-bust absolute inset-0 flex flex-col items-center justify-center z-10 bg-[var(--theme-surface)]">
+                                <div class="w-20 h-20 rounded-full border border-[var(--theme-border)] flex items-center justify-center mb-12 bg-black/20">
+                                    <span class="text-3xl font-light text-[var(--theme-text-muted)]">?</span>
                                 </div>
                             </div>
-                            <div class="char-nameplate absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black via-black/80 to-transparent text-center z-30 pt-16 rounded-b-[24px]">
-                                <h4 class="text-2xl font-black uppercase text-gray-500 tracking-widest drop-shadow-md">${item.title}</h4>
+                            <div class="char-nameplate absolute bottom-0 left-0 w-full p-5 bg-gradient-to-t from-[#161413] via-[#161413]/80 to-transparent text-center z-30 pt-12 rounded-b-[16px]">
+                                <h4 class="text-lg font-medium text-[var(--theme-text-muted)]">${item.title}</h4>
                             </div>
 
-                            <div class="char-full absolute inset-0 flex flex-col items-center justify-center z-0 bg-[#1a1311]">
-                                <div class="w-32 h-32 rounded-full border-4 border-[var(--orange)] border-opacity-60 flex items-center justify-center mb-24 bg-black/60 shadow-[0_0_40px_rgba(255,97,39,0.15)]">
-                                    <span class="text-[5rem] font-black text-[var(--orange)] opacity-80 drop-shadow-lg">?</span>
+                            <div class="char-full absolute inset-0 flex flex-col items-center justify-center z-0 bg-[var(--theme-surface)]">
+                                <div class="w-24 h-24 rounded-full border border-[var(--theme-border-active)] flex items-center justify-center mb-16 bg-black/30">
+                                    <span class="text-4xl font-light text-[var(--theme-accent)]">?</span>
                                 </div>
                             </div>
-                            <div class="char-info absolute bottom-0 left-0 w-full p-5 bg-gradient-to-t from-black via-black/90 to-transparent text-center z-20 pt-16 rounded-b-[24px]">
-                                <h4 class="text-xl font-black uppercase text-[var(--orange)] mb-1 tracking-widest">${item.title}</h4>
-                                <p class="text-[0.65rem] text-[var(--orange)] uppercase tracking-widest font-bold mb-2 opacity-80">${item.role}</p>
-                                <p class="text-[0.65rem] text-gray-400 leading-snug">${item.origin}</p>
+                            <div class="char-info absolute bottom-0 left-0 w-full p-5 bg-gradient-to-t from-[#161413] via-[#1e1b19] to-transparent text-center z-20 pt-12 rounded-b-[16px]">
+                                <h4 class="text-lg font-medium text-[var(--theme-accent)] mb-1">${item.title}</h4>
+                                <p class="text-xs text-[var(--theme-text-muted)] mb-2">${item.role}</p>
+                                <p class="text-xs text-[var(--theme-text-secondary)] leading-relaxed">${item.origin}</p>
                             </div>
                         `;
                     }
                     else if (item.type === 'enemy') {
                         usePadding = false;
                         innerContent = `
-                            <!-- 1. CAMADA SHOWCASE: MONSTRO EM DESTAQUE MÁXIMO -->
                             <div class="reveal-showcase absolute inset-0 flex flex-col items-center justify-center p-3">
-                                <img src="${item.image}" class="w-full h-[76%] object-contain drop-shadow-[0_20px_35px_rgba(0,0,0,0.95)] transform transition-transform duration-500">
-                                <div class="absolute bottom-0 left-0 w-full p-5 bg-gradient-to-t from-black via-black/85 to-transparent text-center pt-14 rounded-b-[24px]">
-                                    <span class="text-[0.65rem] font-black px-2.5 py-0.5 rounded uppercase tracking-widest inline-block mb-1.5 border border-white/10" style="background-color: ${item.tagColor || 'var(--orange)'}; color: var(--brown)">${item.tag}</span>
-                                    <h4 class="text-3xl font-black uppercase tracking-tighter leading-none" style="color: ${item.tagColor || 'var(--orange)'}">${item.title}</h4>
+                                <img src="${item.image}" alt="${item.title}" class="w-full h-[74%] object-contain drop-shadow-md">
+                                <div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-[#161413] via-[#161413]/85 to-transparent text-center pt-10 rounded-b-[16px]">
+                                    <span class="text-[0.6875rem] font-medium px-2 py-0.5 rounded inline-block mb-1 border border-[var(--theme-border)] bg-[var(--theme-raised)] text-[var(--theme-text-secondary)]">${item.tag}</span>
+                                    <h4 class="text-xl font-semibold leading-tight text-[var(--theme-text-primary)]">${item.title}</h4>
                                 </div>
                             </div>
 
-                            <!-- 2. CAMADA REVEAL: DOSSIÊ TÁTICO E DESCRIÇÃO DIVERTIDA -->
-                            <div class="reveal-details absolute inset-0 flex flex-col justify-end p-5 bg-gradient-to-t from-black via-[#16100e]/95 to-transparent rounded-[24px] text-center">
-                                <div class="w-full h-36 flex items-center justify-center mb-2 reveal-stagger-1">
-                                    <img src="${item.image}" class="max-h-full object-contain drop-shadow-xl">
+                            <div class="reveal-details absolute inset-0 flex flex-col justify-end p-5 bg-gradient-to-t from-[#161413] via-[var(--theme-surface)] to-transparent rounded-[16px] text-center">
+                                <div class="w-full h-32 flex items-center justify-center mb-2 reveal-stagger-1">
+                                    <img src="${item.image}" alt="${item.title}" class="max-h-full object-contain">
                                 </div>
                                 <div class="reveal-stagger-2 mb-2">
-                                    <span class="text-[0.65rem] font-black px-3 py-1 rounded-full uppercase tracking-widest inline-block shadow-md" style="background-color: ${item.tagColor || 'var(--orange)'}; color: var(--brown)">
-                                        AMEAÇA: ${item.tag}
+                                    <span class="text-[0.6875rem] font-medium px-2.5 py-0.5 rounded border border-[var(--theme-border)] bg-[var(--theme-raised)] text-[var(--theme-text-secondary)] inline-block">
+                                        ${item.tag}
                                     </span>
-                                    <h4 class="text-2xl font-black uppercase mt-1 tracking-tighter leading-none" style="color: ${item.tagColor || 'var(--orange)'}">${item.title}</h4>
+                                    <h4 class="text-lg font-semibold mt-1 leading-tight text-[var(--theme-accent)]">${item.title}</h4>
                                 </div>
-                                <div class="p-3.5 rounded-xl bg-black/70 border border-orange-900/30 text-xs leading-relaxed text-slate-200 reveal-stagger-3 shadow-inner">
+                                <div class="p-3 rounded-lg bg-[var(--theme-raised)] border border-[var(--theme-border)] text-xs leading-relaxed text-[var(--theme-text-secondary)] reveal-stagger-3">
                                     <p class="m-0">${item.description}</p>
                                 </div>
                             </div>
@@ -702,32 +680,30 @@
                     }
                     else if (item.type === 'module') {
                         usePadding = false;
-                        const iconClass = item.invertIcon ? 'icon-filter-beige max-w-[100px]' : 'max-w-[110px]';
+                        const iconClass = item.invertIcon ? 'icon-filter-beige max-w-[90px]' : 'max-w-[100px]';
                         const category = item.category || 'Módulo da Ocupação';
                         innerContent = `
-                            <!-- 1. CAMADA SHOWCASE: ÍCONE ARQUITETÔNICO EM DESTAQUE -->
                             <div class="reveal-showcase absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
-                                <div class="w-32 h-32 rounded-full border-2 border-orange-500/20 bg-black/40 flex items-center justify-center mb-10 shadow-[0_0_40px_rgba(255,97,39,0.15)]">
-                                    <img src="${item.icon}" class="${iconClass} object-contain drop-shadow-xl">
+                                <div class="w-28 h-28 rounded-full border border-[var(--theme-border)] bg-black/20 flex items-center justify-center mb-8">
+                                    <img src="${item.icon}" alt="${item.title}" class="${iconClass} object-contain">
                                 </div>
-                                <div class="absolute bottom-0 left-0 w-full p-5 bg-gradient-to-t from-black via-black/85 to-transparent text-center pt-14 rounded-b-[24px]">
-                                    <span class="text-[0.65rem] font-bold text-orange-400 uppercase tracking-widest block mb-1">${category}</span>
-                                    <h4 class="text-2xl font-black uppercase tracking-tight text-white leading-none">${item.title}</h4>
+                                <div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-[#161413] via-[#161413]/85 to-transparent text-center pt-10 rounded-b-[16px]">
+                                    <span class="text-xs text-[var(--theme-text-muted)] block mb-1">${category}</span>
+                                    <h4 class="text-xl font-semibold text-[var(--theme-text-primary)] leading-tight">${item.title}</h4>
                                 </div>
                             </div>
 
-                            <!-- 2. CAMADA REVEAL: PLANTA E BENEFÍCIOS OPERACIONAIS -->
-                            <div class="reveal-details absolute inset-0 flex flex-col justify-end p-5 bg-gradient-to-t from-black via-[#16100e]/95 to-transparent rounded-[24px] text-center">
-                                <div class="w-20 h-20 rounded-full border border-orange-500/30 bg-black/60 flex items-center justify-center mx-auto mb-3 reveal-stagger-1 shadow-md">
-                                    <img src="${item.icon}" class="${item.invertIcon ? 'icon-filter-beige max-w-[50px]' : 'max-w-[55px]'} object-contain">
+                            <div class="reveal-details absolute inset-0 flex flex-col justify-end p-5 bg-gradient-to-t from-[#161413] via-[var(--theme-surface)] to-transparent rounded-[16px] text-center">
+                                <div class="w-16 h-16 rounded-full border border-[var(--theme-border)] bg-black/30 flex items-center justify-center mx-auto mb-2 reveal-stagger-1">
+                                    <img src="${item.icon}" alt="${item.title}" class="${item.invertIcon ? 'icon-filter-beige max-w-[44px]' : 'max-w-[48px]'} object-contain">
                                 </div>
                                 <div class="reveal-stagger-2 mb-2">
-                                    <span class="text-[0.65rem] font-bold px-2.5 py-0.5 rounded bg-orange-950/80 border border-orange-700/60 text-orange-300 uppercase tracking-wider inline-block mb-1">
+                                    <span class="text-xs text-[var(--theme-text-muted)] block mb-0.5">
                                         ${category}
                                     </span>
-                                    <h4 class="text-xl font-black uppercase tracking-tighter" style="color: var(--orange)">${item.title}</h4>
+                                    <h4 class="text-lg font-semibold text-[var(--theme-accent)]">${item.title}</h4>
                                 </div>
-                                <div class="p-3.5 rounded-xl bg-black/70 border border-orange-900/30 text-xs leading-relaxed text-slate-200 reveal-stagger-3 shadow-inner">
+                                <div class="p-3 rounded-lg bg-[var(--theme-raised)] border border-[var(--theme-border)] text-xs leading-relaxed text-[var(--theme-text-secondary)] reveal-stagger-3">
                                     <p class="m-0">${item.description}</p>
                                 </div>
                             </div>
@@ -735,21 +711,21 @@
                     }
                     else {
                         if (item.tag) {
-                            innerContent += `<span class="text-xs font-bold px-3 py-1 rounded mb-4 inline-block uppercase tracking-widest" style="background-color: ${item.tagColor || 'var(--orange)'}; color: var(--brown)">${item.tag}</span>`;
+                            innerContent += `<span class="text-xs font-medium px-2.5 py-0.5 rounded mb-3 inline-block border border-[var(--theme-border)] bg-[var(--theme-raised)] text-[var(--theme-text-secondary)]">${item.tag}</span>`;
                         }
                         
                         if (item.image) {
-                            innerContent += `<img src="${item.image}" class="w-full h-auto object-contain max-h-40 mb-4 rounded drop-shadow-2xl">`;
+                            innerContent += `<img src="${item.image}" alt="${item.title}" class="w-full h-auto object-contain max-h-36 mb-4 rounded-lg">`;
                         } else if (item.icon) {
-                            const iconClass = item.invertIcon ? 'icon-filter-beige max-w-[80px]' : 'max-w-[120px]';
-                            innerContent += `<img src="${item.icon}" class="${iconClass} mx-auto mb-6">`;
+                            const iconClass = item.invertIcon ? 'icon-filter-beige max-w-[70px]' : 'max-w-[100px]';
+                            innerContent += `<img src="${item.icon}" alt="${item.title}" class="${iconClass} mx-auto mb-5">`;
                         }
                         
-                        innerContent += `<h4 class="text-2xl font-black uppercase mb-3 tracking-tighter" style="color: var(--orange)">${item.title}</h4>`;
-                        innerContent += `<p class="text-sm leading-relaxed opacity-80 px-2">${item.description}</p>`;
+                        innerContent += `<h4 class="text-xl font-semibold mb-2 text-[var(--theme-accent)]">${item.title}</h4>`;
+                        innerContent += `<p class="text-sm leading-relaxed text-[var(--theme-text-secondary)] px-1">${item.description}</p>`;
                     }
 
-                    const paddingClass = usePadding ? 'p-8 pt-10 flex flex-col items-center justify-center text-center' : '';
+                    const paddingClass = usePadding ? 'p-6 flex flex-col items-center justify-center text-center' : '';
                     card.innerHTML = `
                         ${speechBubble}
                         <div class="card-visuals">
@@ -769,6 +745,7 @@
 
                     const dot = document.createElement('div');
                     dot.className = 'dot';
+                    dot.setAttribute('aria-label', `Ir para item ${i + 1}`);
                     dot.addEventListener('click', () => this.setIndex(i));
                     this.dotsContainer.appendChild(dot);
                 });
@@ -843,23 +820,24 @@
             }
         }
 
-        // --- BANCOS DE DADOS DAS SEÇÕES ---
+        // --- BANCOS DE DADOS DAS SEÇÕES (COPY REFINADA) ---
 
         const diferenciaisData = [
-            { shortTitle: "Temática", title: "Temática Revolucionária", description: "Uma abordagem única que mistura estratégia clássica com a dura e real luta por moradia e reforma agrária no Brasil." },
-            { shortTitle: "Gêneros", title: "Híbrido de Gêneros", description: "A fusão de mecânicas de colheita de dia e defesa de torres pela noite cria um loop de gameplay viciante que atrai tanto jogadores casuais quanto de estratégia." },
-            { shortTitle: "Estética", title: "Estética Carismática", description: "A direção de arte inspirada nas obras de Regis Soares e Paulo Moreira tem um forte apelo visual e destaque no competitivo mercado indie." }
+            { shortTitle: "Temática", title: "Temática política e social", description: "Mecânicas de estratégia integradas à luta real por moradia, dignidade e reforma urbana no contexto nordestino." },
+            { shortTitle: "Gêneros", title: "Híbrido de cultivo e defesa", description: "Alternância orgânica entre manejo agroecológico durante o dia e resistência tática de perímetro ao cair da noite." },
+            { shortTitle: "Estética", title: "Identidade visual autoral", description: "Direção de arte com raízes na xilogravura, quadrinhos nordestinos e no traço de artistas contemporâneos regionais." }
         ];
+
         const gameLoopData = [
-            { shortTitle: "Ocupar", title: "OCUPAR", icon: "https://raw.githubusercontent.com/poligonalhub/poligonalhub/main/assets/images/aratu/OCUPARICONE.png", description: "Plante, colha e gerencie um assentamento de agroecologia solidária numa Fábrica abandonada tornada em ponto de cultura e educação." },
-            { shortTitle: "Cuidar", title: "CUIDAR", icon: "https://raw.githubusercontent.com/poligonalhub/poligonalhub/main/assets/images/aratu/CUIDARICONE.png", description: "Quanto mais resiste, mais trabalhadores se unem e disponibilizam Força de Trabalho. Use-a para levantar defesas e administrar operações." },
-            { shortTitle: "Resistir", title: "RESISTIR", icon: "https://raw.githubusercontent.com/poligonalhub/poligonalhub/main/assets/images/aratu/RESISTIRICONE.png", description: "Utilize diversos dispositivos e equipamentos vindos da terra para defender a Ocupação contra as ameaças iminentes." }
+            { shortTitle: "Ocupar", title: "Ocupar", icon: "https://raw.githubusercontent.com/poligonalhub/poligonalhub/main/assets/images/aratu/OCUPARICONE.png", description: "Plante, colha e estruture um assentamento agroecológico solidário nas ruínas da fábrica reconvertida em espaço cultural." },
+            { shortTitle: "Cuidar", title: "Cuidar", icon: "https://raw.githubusercontent.com/poligonalhub/poligonalhub/main/assets/images/aratu/CUIDARICONE.png", description: "Com a permanência da ocupação, novos colaboradores somam forças para sustentar a infraestrutura e as defesas comunitárias." },
+            { shortTitle: "Resistir", title: "Resistir", icon: "https://raw.githubusercontent.com/poligonalhub/poligonalhub/main/assets/images/aratu/RESISTIRICONE.png", description: "Coordene dispositivos manufaturados e barreiras táticas para proteger o território contra tentativas de despejo e ataques." }
         ];
 
         const modosData = [
-            { shortTitle: "Matutino", title: "Colheita e Cuidado (Matutino)", description: "Plante, cultive e colha diversas plantações, cada uma com benefícios específicos. Aproveite para conhecer com quem divide o front e descobrir segredos acerca da Fábrica." },
-            { shortTitle: "Contínuo", title: "Gerenciamento (Contínuo)", description: "Após terminar suas tarefas pela manhã, tome o tempo necessário para organizar mantimentos, equipamentos e defesas. Gerencie tudo a qualquer momento pelo painel." },
-            { shortTitle: "Noturno", title: "Defender e resistir (Noturno)", description: "Lute contra criaturas bizarras que querem a destruição da classe trabalhadora organizada. Não só esmague reacionários, ria da cara deles também!" }
+            { shortTitle: "Matutino", title: "Colheita e cultivo (matutino)", description: "Manejo da terra, semeadura e coleta de recursos, articulando o diálogo com os membros do coletivo para entender a história do local." },
+            { shortTitle: "Contínuo", title: "Logística e gestão (contínuo)", description: "Organização do estoque, distribuição de tarefas de manutenção e planejamento tático das instalações pelo painel central." },
+            { shortTitle: "Noturno", title: "Defesa de perímetro (noturno)", description: "Posicionamento estratégico e ação direta para repelir as investidas contra o assentamento comunitário." }
         ];
 
         const narrativaData = [
@@ -867,49 +845,49 @@
                 shortTitle: "Luzia",
                 title: "Luzia",
                 type: "character",
-                role: "Líder comunitária. Personagem Jogável.",
-                origin: "Mora perto e já faz parte da comunidade urbana do Centro.",
+                role: "Líder comunitária. Personagem jogável.",
+                origin: "Moradora da região central e articuladora da rede de apoio popular.",
                 bust: "https://raw.githubusercontent.com/poligonalhub/poligonalhub/main/assets/images/aratu/LUZIAB.png?raw=true",
                 full: "https://raw.githubusercontent.com/poligonalhub/poligonalhub/main/assets/images/aratu/LUZIAA.png?raw=true",
-                speech: "Era tudo entulho aqui, po. A gente meteu a mão na massa e transformou a antiga Fábrica Sanhauá na Ocupação Aratu. Agora os bicho tão tudo com uma lapa de olho grande... Daqui ninguém arreda o pé. Essa ocupação é do povo."
+                speech: "Era tudo entulho aqui. A gente meteu a mão na massa e transformou a antiga Fábrica Sanhauá na Ocupação Aratu. Daqui ninguém arreda o pé: essa ocupação é do povo."
             },
             {
                 shortTitle: "Zé Antônio",
                 title: "Seu Zé Antônio",
                 type: "character",
-                role: "Líder metalúrgico. Personagem Jogável.",
-                origin: "Ex-operário da fábrica antes dela ser abandonada (origem é um mistério no começo).",
+                role: "Líder metalúrgico. Personagem jogável.",
+                origin: "Ex-operário da fábrica antes da falência induzida e do abandono.",
                 bust: "https://raw.githubusercontent.com/poligonalhub/poligonalhub/main/assets/images/aratu/ZEANTOINB.png?raw=true",
                 full: "https://raw.githubusercontent.com/poligonalhub/poligonalhub/main/assets/images/aratu/ZEANTOINA.png?raw=true",
-                speech: "Quando cheguei aqui era tudo máquina. Mas aí os pelego sabotaram nossa cooperativa e a fábrica foi sucateada de propósito. Vi o que os jovens fizeram aqui... Vou usar cada pedaço de sucata que conseguir pra proteger esse lugar."
+                speech: "Quando cheguei aqui era tudo máquina. Sabotaram nossa cooperativa e a fábrica foi sucateada de propósito. Vi o que a juventude fez aqui e vou usar cada pedaço de sucata pra proteger esse lugar."
             },
-            { shortTitle: "???", title: "Desconhecido", type: "mystery", role: "Personagem Bloqueado", origin: "Continue resistindo para descobrir a identidade deste aliado." },
-            { shortTitle: "???", title: "Desconhecido", type: "mystery", role: "Personagem Bloqueado", origin: "Continue resistindo para descobrir a identidade deste aliado." },
-            { shortTitle: "???", title: "Desconhecido", type: "mystery", role: "Personagem Bloqueado", origin: "Continue resistindo para descobrir a identidade deste aliado." }
+            { shortTitle: "???", title: "Aliado a descobrir", type: "mystery", role: "Personagem bloqueado", origin: "Continue fortalecendo a ocupação para integrar novos aliados à resistência." },
+            { shortTitle: "???", title: "Aliado a descobrir", type: "mystery", role: "Personagem bloqueado", origin: "Continue fortalecendo a ocupação para integrar novos aliados à resistência." },
+            { shortTitle: "???", title: "Aliado a descobrir", type: "mystery", role: "Personagem bloqueado", origin: "Continue fortalecendo a ocupação para integrar novos aliados à resistência." }
         ];
 
         const modulosData = [
-            { shortTitle: "Paiol", title: "PAIOL", type: "module", category: "Módulo da Ocupação", icon: "https://raw.githubusercontent.com/poligonalhub/poligonalhub/main/assets/images/aratu/paiol.png", invertIcon: true, description: "Painel de Controle para gerenciamento de recursos, missões e Força de Trabalho." },
-            { shortTitle: "Escola", title: "ESCOLA", type: "module", category: "Módulo da Ocupação", icon: "https://raw.githubusercontent.com/poligonalhub/poligonalhub/main/assets/images/aratu/ENFF.png", invertIcon: true, description: "Enciclopédia sobre Agroecologia, Táticas, Inimigos, Movimentos Sociais e seus personagens jogáveis, a História da Ocupação Aratu, O Universo e Tudo Mais." },
-            { shortTitle: "Ateliê", title: "ATELIÊ METALÚRGICO", type: "module", category: "Módulo da Ocupação", icon: "https://raw.githubusercontent.com/poligonalhub/poligonalhub/main/assets/images/aratu/atelie.png", invertIcon: true, description: "Oficina para criar e aprimorar ferramentas, equipamentos e defesas utilizadas por toda Ocupação." }
+            { shortTitle: "Paiol", title: "Paiol", type: "module", category: "Infraestrutura central", icon: "https://raw.githubusercontent.com/poligonalhub/poligonalhub/main/assets/images/aratu/paiol.png", invertIcon: true, description: "Gestão integrada de insumos, distribuição da força de trabalho e monitoramento de suprimentos vitais." },
+            { shortTitle: "Escola", title: "Escola Popular", type: "module", category: "Formação e memória", icon: "https://raw.githubusercontent.com/poligonalhub/poligonalhub/main/assets/images/aratu/ENFF.png", invertIcon: true, description: "Registro histórico das lutas sociais, catálogo botânico da agroecologia e compêndio de táticas de resistência comunitária." },
+            { shortTitle: "Ateliê", title: "Ateliê Metalúrgico", type: "module", category: "Oficina e defesa", icon: "https://raw.githubusercontent.com/poligonalhub/poligonalhub/main/assets/images/aratu/atelie.png", invertIcon: true, description: "Manufatura e reparo de ferramental agrícola, maquinário reaproveitado e dispositivos de proteção perimetral." }
         ];
 
         const inimigosData = [
-            { shortTitle: "Gadistas", title: "GADISTAS", type: "enemy", tag: "Early Game", tagColor: "var(--green)", image: "https://raw.githubusercontent.com/poligonalhub/poligonalhub/main/assets/images/aratu/gadistas.png?raw=true", description: "Frágeis, mas numerosos. A base de apoio contrarevolucionária é composta por hordas de bovinos, hienas e robôs de internet." },
-            { shortTitle: "MalACABados", title: "MalACABados", type: "enemy", tag: "Mid Game", tagColor: "var(--orange)", image: "https://raw.githubusercontent.com/poligonalhub/poligonalhub/main/assets/images/aratu/malACABados.png?raw=true", description: "Quebramato do Poder, Forças Fardadas de Opressão que se manifestam como Cães de Guarda, Cavalos e Porcos." },
-            { shortTitle: "O 1%", title: "O 1%", type: "enemy", tag: "Late Game", tagColor: "var(--red)", image: "https://raw.githubusercontent.com/poligonalhub/poligonalhub/main/assets/images/aratu/1PORCENTO.png?raw=true", description: "Os Predadores Alfa do suor trabalhador. Esses monstros elite carregam características de Chacais, Répteis e Águias Americanas." }
+            { shortTitle: "Gadistas", title: "Gadistas", type: "enemy", tag: "Fase inicial", image: "https://raw.githubusercontent.com/poligonalhub/poligonalhub/main/assets/images/aratu/gadistas.png?raw=true", description: "Base de apoio desinformada, atuando em grupos numerosos com artifícios de desestabilização e intimidação." },
+            { shortTitle: "Malacabados", title: "Malacabados", type: "enemy", tag: "Fase intermediária", image: "https://raw.githubusercontent.com/poligonalhub/poligonalhub/main/assets/images/aratu/malACABados.png?raw=true", description: "Aparelho repressivo e forças de segurança privada mobilizadas para operações de cerco e coerção direta." },
+            { shortTitle: "O 1%", title: "O 1%", type: "enemy", tag: "Fase avançada", image: "https://raw.githubusercontent.com/poligonalhub/poligonalhub/main/assets/images/aratu/1PORCENTO.png?raw=true", description: "Representantes do topo da especulação fundiária e do lobby corporativo, com amplo poder financeiro e logístico." }
         ];
 
         const oportunidadesData = [
-            { shortTitle: "Público-Alvo", title: "Potencial de Mercado", description: "Miramos em um nicho crescente e engajado: jogadores de simulação (avaliado em US$ 19.7 bilhões em 2024) e estratégia, buscando experiências com profundidade narrativa e combate intenso." },
-            { shortTitle: "Marketing", title: "Estratégia Multimídia", description: "Campanha transmídia: Livro de Direção de Arte, Trilha Sonora Original, Videodevlogs e tutoriais. Forte presença com parcerias estratégicas para alcance direto com a comunidade." },
-            { shortTitle: "Distribuição", title: "Monetização", description: "Distribuição digital (Steam, Epic) com preço alvo entre R$60-R$80 para 70H de conteúdo base. Demo gratuita e estrutura modular para expansão com DLCs (novos movimentos, construções e ameaças!)." }
+            { shortTitle: "Público", title: "Potencial de mercado", description: "Público engajado com jogos de simulação e estratégia tática que valoriza narrativas com densidade política, social e identidade visual autêntica." },
+            { shortTitle: "Difusão", title: "Estratégia transmídia", description: "Caderno visual de direção de arte, trilha sonora regional, diários de desenvolvimento abertos e diálogo contínuo com comunidades de base." },
+            { shortTitle: "Distribuição", title: "Modelo de lançamento", description: "Distribuição para plataformas digitais no PC com precificação acessível, demonstração pública e suporte a expansões modulares temáticas." }
         ];
 
         window.onload = () => {
             initScrollAnimations();
             
-            // Instanciações ordenadas conforme a leitura da página
+            // Instanciações ordenadas dos baralhos
             new OcuparDeck('deck-diferenciais', 'dots-diferenciais', diferenciaisData);
             new OcuparDeck('deck-gameloop', 'dots-gameloop', gameLoopData);
             new OcuparDeck('deck-modos', 'dots-modos', modosData);
@@ -918,7 +896,7 @@
             new OcuparDeck('deck-inimigos', 'dots-inimigos', inimigosData);
             new OcuparDeck('deck-oportunidades', 'dots-oportunidades', oportunidadesData);
 
-            // --- LÓGICA DO GRÁFICO (POSICIONAMENTO VIA PRESET COMPARTILHADO) ---
+            // --- GRÁFICO RADAR VIA PRESET COMPARTILHADO ---
             const isMobile = window.innerWidth < 768;
             const chartLabels = isMobile 
                 ? ['Defesa', 'Narrativa', 'Cultivo', 'Estética', 'Gameplay']
@@ -928,74 +906,74 @@
                 canvasId: 'correlatosChart',
                 labels: chartLabels,
                 fontFamily: "'Raleway', sans-serif",
-                gridColor: 'rgba(189, 177, 165, 0.2)',
-                angleLineColor: 'rgba(189, 177, 165, 0.2)',
-                pointLabelColor: '#BDB1A5',
+                gridColor: 'rgba(239, 233, 222, 0.08)',
+                angleLineColor: 'rgba(239, 233, 222, 0.08)',
+                pointLabelColor: '#EFE9DE',
                 pointLabelFontSize: isMobile ? 11 : 13,
                 legendFontSize: isMobile ? 12 : 13,
                 legendPosition: 'bottom',
                 showTicks: true,
-                tickColor: '#BDB1A5',
+                tickColor: '#8A847A',
                 datasets: [
                     {
                         label: 'Ocupar e Resistir',
                         data: [7, 9, 7, 10, 8],
-                        borderWidth: 4,
-                        pointRadius: 6,
-                        backgroundColor: 'rgba(255, 97, 39, 0.4)',
-                        borderColor: '#FF6127',
-                        pointBackgroundColor: '#FF6127',
-                        pointBorderColor: '#fff'
+                        borderWidth: 3,
+                        pointRadius: 5,
+                        backgroundColor: 'rgba(232, 90, 38, 0.35)',
+                        borderColor: '#E85A26',
+                        pointBackgroundColor: '#E85A26',
+                        pointBorderColor: '#161413'
                     },
                     {
                         label: 'Orcs Must Die',
                         data: [10, 3, 2, 5, 7],
-                        borderWidth: 2,
-                        pointRadius: 4,
-                        backgroundColor: 'rgba(133, 153, 0, 0.4)',
+                        borderWidth: 1.5,
+                        pointRadius: 3,
+                        backgroundColor: 'rgba(133, 153, 0, 0.25)',
                         borderColor: '#859900',
                         pointBackgroundColor: '#859900',
-                        pointBorderColor: '#fff'
+                        pointBorderColor: '#161413'
                     },
                     {
                         label: 'Stardew Valley',
                         data: [2, 6, 10, 7, 6],
-                        borderWidth: 2,
-                        pointRadius: 4,
-                        backgroundColor: 'rgba(38, 139, 210, 0.4)',
+                        borderWidth: 1.5,
+                        pointRadius: 3,
+                        backgroundColor: 'rgba(38, 139, 210, 0.25)',
                         borderColor: '#268bd2',
                         pointBackgroundColor: '#268bd2',
-                        pointBorderColor: '#fff'
+                        pointBorderColor: '#161413'
                     },
                     {
                         label: 'Atomicrops',
                         data: [6, 2, 8, 9, 10],
-                        borderWidth: 2,
-                        pointRadius: 4,
-                        backgroundColor: 'rgba(108, 113, 196, 0.4)',
+                        borderWidth: 1.5,
+                        pointRadius: 3,
+                        backgroundColor: 'rgba(108, 113, 196, 0.25)',
                         borderColor: '#6c71c4',
                         pointBackgroundColor: '#6c71c4',
-                        pointBorderColor: '#fff'
+                        pointBorderColor: '#161413'
                     },
                     {
                         label: 'Tonight We Riot',
                         data: [6, 8, 1, 8, 8],
-                        borderWidth: 2,
-                        pointRadius: 4,
-                        backgroundColor: 'rgba(211, 54, 130, 0.4)',
+                        borderWidth: 1.5,
+                        pointRadius: 3,
+                        backgroundColor: 'rgba(211, 54, 130, 0.25)',
                         borderColor: '#d33682',
                         pointBackgroundColor: '#d33682',
-                        pointBorderColor: '#fff'
+                        pointBorderColor: '#161413'
                     },
                     {
                         label: 'Punhos de Repúdio',
                         data: [1, 10, 1, 9, 9],
-                        borderWidth: 2,
-                        pointRadius: 4,
-                        backgroundColor: 'rgba(181, 137, 0, 0.4)',
+                        borderWidth: 1.5,
+                        pointRadius: 3,
+                        backgroundColor: 'rgba(181, 137, 0, 0.25)',
                         borderColor: '#b58900',
                         pointBackgroundColor: '#b58900',
-                        pointBorderColor: '#fff'
+                        pointBorderColor: '#161413'
                     }
                 ]
             });
