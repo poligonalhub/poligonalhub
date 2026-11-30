@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MABeTe_ — Crie histórias e jogos em texto sem programar</title>
+  <meta name="description" content="Motor e editor visual de ficção interativa. Transforme livros em histórias jogáveis ou crie mundos em texto com salas, personagens, itens e comandos.">
+  <link rel="canonical" href="https://poligonalhub.com/mabete/">
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Poligonal">
+  <meta property="og:url" content="https://poligonalhub.com/mabete/">
+  <meta property="og:title" content="MABeTe_ — Crie histórias e jogos em texto sem programar">
+  <meta property="og:description" content="Motor e editor visual de ficção interativa. Transforme livros em histórias jogáveis ou crie mundos em texto com salas, personagens, itens e comandos.">
+  <meta property="og:image" content="https://poligonalhub.com/mabete/WIDE.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="MABeTe_ — Motor de ficção interativa da Poligonal">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MABeTe_ — Crie histórias e jogos em texto sem programar">
+  <meta name="twitter:description" content="Motor e editor visual de ficção interativa. Transforme livros em histórias jogáveis ou crie mundos em texto com salas, personagens, itens e comandos.">
+  <meta name="twitter:image" content="https://poligonalhub.com/mabete/WIDE.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Lato:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#topo" class="brand font-courier-black mabete-logo-stroke" aria-label="MABeTe início">
+        <span>MABeTe</span><span class="cursor" aria-hidden="true">_</span>
+      </a>
+      <nav class="site-nav" aria-label="Navegação principal">
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#pilares">Os 4 pilares</a>
+        <a href="#para-quem">Para quem é</a>
+        <a href="https://poligonal.itch.io/mabete" class="nav-cta" target="_blank" rel="noopener noreferrer">Comprar na itch.io</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- Hero com o Canvas exato de cortinas do app MABeTe aberto pelo scroll -->
+    <section class="curtain-hero" id="curtain-hero" aria-label="Abertura teatral da MABeTe">
+      <div class="curtain-sticky">
+        <!-- Conteúdo do palco revelado conforme as cortinas se abrem -->
+        <div class="hero-revealed" id="hero-revealed">
+          <div class="container hero-grid">
+            <div class="hero-copy">
+              <p class="eyebrow">Motor de ficção interativa</p>
+              <h1>Crie histórias jogáveis em texto, sem trocar tapa com código</h1>
+              <p class="lead">
+                A MABeTe transforma o seu livro ou roteiro em um mundo explorável. Você conecta salas, coloca objetos em cena, escreve diálogos e deixa o leitor investigar tudo clicando nas palavras ou digitando comandos simples.
+              </p>
+              <div class="hero-actions">
+                <a href="https://poligonal.itch.io/mabete" class="btn-primary" target="_blank" rel="noopener noreferrer">
+                  Comprar na itch.io
+                </a>
+                <a href="#como-funciona" class="btn-secondary">
+                  Ver como funciona
+                </a>
+              </div>
+              <p class="hero-meta">Acesso antecipado na loja oficial da Poligonal</p>
+            </div>
+
+            <div class="hero-stage" aria-label="Prévia interativa do modo de leitura da MABeTe">
+              <div class="stage-chrome">
+                <div class="stage-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="stage-title">Poligonal Demo — Modo de Exploração</span>
+                <button type="button" id="demo-reset" class="icon-btn" title="Reiniciar cena de demonstração" aria-label="Reiniciar cena de demonstração">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                    <path d="M3 3v5h5"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="stage-body">
+                <div class="boot-block">
+                  <span>[MABeTe_]</span>
+                  <span>SALA: Estúdio da Poligonal</span>
+                </div>
+                <div id="demo-log" class="demo-log" aria-live="polite">
+                  <p>
+                    Você está no estúdio. A luz baixa recorta uma <button type="button" class="entity-link" data-cmd="examinar mesa" title="Clique para examinar a mesa">mesa</button> de madeira com uma <button type="button" class="entity-link" data-cmd="abrir gaveta" title="Clique para abrir a gaveta">gaveta</button> entreaberta. No canto, <button type="button" class="entity-link" data-cmd="conversar lau" title="Clique para conversar com Lau">Lau</button> revisa um caderno de anotações.
+                  </p>
+                </div>
+                <div class="demo-suggestions">
+                  <span class="suggestions-label">Sugestões:</span>
+                  <button type="button" class="chip-btn" data-cmd="examinar mesa" title="Executar: examinar mesa">examinar mesa</button>
+                  <button type="button" class="chip-btn" data-cmd="abrir gaveta" title="Executar: abrir gaveta">abrir gaveta</button>
+                  <button type="button" class="chip-btn" data-cmd="conversar lau" title="Executar: conversar lau">conversar lau</button>
+                </div>
+              </div>
+              <form id="demo-form" class="stage-input-bar">
+                <span class="prompt-chevron" aria-hidden="true">&gt;</span>
+                <input type="text" id="demo-input" placeholder="Digite um comando ou clique acima..." autocomplete="off" aria-label="Comando de demonstração">
+                <button type="submit" class="icon-btn" title="Enviar comando" aria-label="Enviar comando">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"/>
+                    <path d="m12 5 7 7-7 7"/>
+                  </svg>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Canvas exato de cortinas do app (camada traseira + cortinas laterais com abraçadeiras douradas + sanefa superior) -->
+        <canvas id="theater-curtains-canvas" class="curtain-canvas" aria-hidden="true"></canvas>
+
+        <!-- Abertura central sobre as cortinas fechadas (identidade da Home do app) -->
+        <div class="curtain-intro" id="curtain-intro">
+          <div class="curtain-logo font-courier-black mabete-hero-stroke">
+            <span>MABeTe</span><span class="cursor mabete-cursor-blink" aria-hidden="true">_</span>
+          </div>
+          <p class="curtain-subtitle">
+            Transforme seu livro em história jogável<br>
+            ou crie do zero <span class="subtitle-accent">o seu mundo aberto em texto.</span>
+          </p>
+          <p class="curtain-hint">Role para abrir as cortinas</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Como funciona para leigos -->
+    <section id="como-funciona" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Sem programação</p>
+          <h2>Como o programa funciona na prática</h2>
+          <p class="section-desc">
+            Em vez de escrever linhas de código ou lidar com planilhas confusas, você monta a sua história conectando peças visuais que se encaixam.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="card">
+            <span class="card-index">01</span>
+            <h3>Desenhe os lugares</h3>
+            <p>
+              Crie cada ambiente como um cartão no mapa visual e ligue as saídas entre eles. O programa cuida de saber onde o jogador está e para onde ele pode ir.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-index">02</span>
+            <h3>Coloque objetos e pessoas</h3>
+            <p>
+              Adicione móveis, chaves, documentos e personagens dentro de cada sala. Defina o que acontece quando alguém examina, abre, pega ou conversa.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-index">03</span>
+            <h3>O leitor joga no ritmo dele</h3>
+            <p>
+              Quem joga não precisa decorar comandos difíceis. Basta clicar nas palavras destacadas no texto ou digitar ações simples com autocompletar.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Os Quatro Pilares Mabéticos -->
+    <section id="pilares" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Arquitetura simples</p>
+          <h2>Os quatro pilares da MABeTe</h2>
+          <p class="section-desc">
+            Para que você nunca se perca no meio de centenas de variáveis, tudo no seu projeto nasce de quatro elementos centrais.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-head" data-pillar="rooms">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <path d="M9 3v18"/>
+              </svg>
+              <h3>Salas</h3>
+            </div>
+            <p>Os palcos da história. Conecte cômodos, ruas ou capítulos em um grafo visual claro, sem precisar calcular coordenadas.</p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-head" data-pillar="npcs">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+              <h3>Personagens</h3>
+            </div>
+            <p>NPCs com fluxogramas de diálogo, memória de escolhas e reações que mudam conforme o que o jogador já descobriu.</p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-head" data-pillar="items">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+              </svg>
+              <h3>Itens</h3>
+            </div>
+            <p>Tudo que é interativo na cena: de uma gaveta trancada a um bilhete no bolso. Cada item guarda suas próprias respostas.</p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-head" data-pillar="commands">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="4 17 10 11 4 5"/>
+                <line x1="12" y1="19" x2="20" y2="19"/>
+              </svg>
+              <h3>Comandos</h3>
+            </div>
+            <p>Verbos naturais como examinar, pegar, abrir e conversar, com sugestões clicáveis e autocompletar para acelerar a leitura.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Para quem é -->
+    <section id="para-quem" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Público</p>
+          <h2>Feita para quem quer contar histórias</h2>
+        </div>
+
+        <div class="audience-grid">
+          <div class="audience-item">
+            <h3>Escritores e roteiristas</h3>
+            <p>Adapte livros já escritos ou rascunhos de gaveta para um formato em que o leitor explora o cenário no próprio tempo.</p>
+          </div>
+          <div class="audience-item">
+            <h3>Criadores indie e mestres de RPG</h3>
+            <p>Construa aventuras focadas em atmosfera, investigação e diálogo sem precisar montar sistemas complexos do zero.</p>
+          </div>
+          <div class="audience-item">
+            <h3>Fãs de jogos em texto</h3>
+            <p>Experimente a profundidade dos clássicos de ficção interativa com interface escura confortável, áudio e texto clicável.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Final de Venda -->
+    <section class="section cta-section">
+      <div class="container cta-box">
+        <div class="cta-content">
+          <p class="eyebrow">Acesso antecipado</p>
+          <h2>Comece a montar seu primeiro mundo em texto</h2>
+          <p>
+            A MABeTe está disponível na loja da Poligonal no itch.io. Adquira o acesso, teste o projeto de demonstração e acompanhe as atualizações direto com a comunidade.
+          </p>
+        </div>
+        <div class="cta-action">
+          <a href="https://poligonal.itch.io/mabete" class="btn-primary" target="_blank" rel="noopener noreferrer">
+            Comprar na itch.io
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="brand font-courier-black mabete-logo-stroke">MABeTe<span class="cursor" aria-hidden="true">_</span></span>
+      <p class="footer-note">Poligonal — Motor de ficção interativa</p>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
