@@ -20,12 +20,15 @@ poligonalhub/
 │   ├── footer.css                 # Layout base e design tokens do rodapé (variáveis CSS)
 │   └── radar-preset.js            # Helper reutilizável para Radar Charts (Chart.js)
 │
-├── carcarah/                      # GDD do jogo Carcarah! (UE5 / Roguelike)
-├── ocupareresistir/               # GDD e Pitch de Ocupar e Resistir (Tower Defense)
+├── carcarah.html                  # GDD do jogo Carcarah! (UE5 / Roguelike)
+├── ocupareresistir.html           # GDD e Pitch de Ocupar e Resistir (Tower Defense)
+├── profanadores.html              # GDD de Profanadores (Dark Fantasy Metroidvania)
 ├── paranoide/                     # GDD de PARANOIDE (Cyberpunk / IA DDA)
 ├── oush/                          # GDD de OUSH Nordeste 2076 (Retro-futurismo)
-├── profanadores/                  # GDD de Profanadores (Dark Fantasy Metroidvania)
+├── serelepe/                      # GDD & TDD de Codinome Serelepe
+├── mabete/                        # Landing page do MABeTe_ (ficção interativa)
 ├── mabetedoc/                     # Documentação arquitetural completa MABeTe
+├── narrato/                       # Caderno de Encargos, Argamassa, Glossário e Vocabulário NarrATO
 ├── unrealingo/                    # Plataforma gamificada de aprendizado Unreal Engine
 ├── bp/                            # Blueprint Node Editor interativo
 ├── bpfikdik.html                  # Guia de boas práticas e atalhos de Blueprints
@@ -106,10 +109,28 @@ O rodapé herda automaticamente as variáveis do tema da página ou aceita perso
 
 ---
 
-## 🌐 Links e Comunidade
+## 🚀 Preview Local e Publicação
+
+Este repositório é publicado automaticamente no **GitHub Pages** (`https://poligonalhub.com/`) via [`.github/workflows/static.yml`](.github/workflows/static.yml) a cada push na branch `main`.
+
+Para testar localmente antes de abrir PR:
+
+```bash
+python -m http.server 8080
+```
+
+Abra `http://127.0.0.1:8080/` no navegador. Não é necessário build passo-a-passo para as páginas estáticas; apenas o livro digital do NarrATO usa `node narrato/build.mjs` quando o texto-fonte mudar.
+
+---
+
+## 🌐 Links, Comunidade e Ecossistema
 
 - **Site Oficial**: [poligonalhub.com](https://poligonalhub.com)
 - **Apoia-se**: [apoia.se/poligonal](https://apoia.se/poligonal)
 - **Newsletter Fluxo**: [poligonal.substack.com](https://poligonal.substack.com)
 - **Discord**: [discord.gg/kSCNNdFaQE](https://discord.gg/kSCNNdFaQE)
 - **Contato**: [poligonalhub@gmail.com](mailto:poligonalhub@gmail.com)
+- **Repositórios internos do ecossistema** (acesso restrito à organização):
+  - [poligonalhub/SNC](https://github.com/poligonalhub/SNC) — Central de Operações e conhecimento
+  - [poligonalhub/poliskills](https://github.com/poligonalhub/poliskills) — Biblioteca modular de skills de IA
+  - [poligonalhub/Semente](https://github.com/poligonalhub/Semente) — Escritório virtual e governança organizacional
